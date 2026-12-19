@@ -4,8 +4,10 @@ import com.velocitypowered.api.proxy.server.RegisteredServer;
 import me.artificial.autoserver.common.CommandRunner;
 import me.artificial.autoserver.velocity.AnsiColors;
 import me.artificial.autoserver.velocity.AutoServer;
+import me.artificial.autoserver.velocity.MemoryChecker;
 
 import java.util.Optional;
+import java.util.OptionalLong;
 import java.util.concurrent.CompletableFuture;
 
 public class LocalStartable implements Startable {
@@ -24,6 +26,18 @@ public class LocalStartable implements Startable {
             if (command.isEmpty()) {
                 plugin.getLogger().error("Start command not found for {}", server.getServerInfo().getName());
                 throw new RuntimeException("Command not found");
+            }
+            long minFreeMemory = plugin.getConfig().getMinFreeMemory(server);
+            if (minFreeMemory > 0) {
+                OptionalLong available = MemoryChecker.getAvailableMemoryMb();
+                if (available.isEmpty()) {
+                    plugin.getLogger().warn("Unable to determine available memory, skipping memory check for {}", server.getServerInfo().getName());
+                } else if (available.getAsLong() < minFreeMemory) {
+                    plugin.getLogger().error("Not enough free memory to start {}: {} MB available, {} MB required", server.getServerInfo().getName(), available.getAsLong(), minFreeMemory);
+                    throw new RuntimeException("Not enough free memory");
+                } else {
+                    plugin.getLogger().debug("Memory check passed for {}: {} MB available, {} MB required", server.getServerInfo().getName(), available.getAsLong(), minFreeMemory);
+                }
             }
             Optional<String> path = plugin.getConfig().getPath(server);
             Optional<Boolean> preserveQuotes = plugin.getConfig().getPreserveQuotes(server);

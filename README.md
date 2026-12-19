@@ -82,6 +82,7 @@ After the first launch, the plugin will generate a `config.toml` file in the `pl
 | `preserveQuotes`    | `boolean` | (Optional) Controls whether leading and trailing quotes are preserved, with quotes being removed by default on non-Windows systems unless explicitly set to `true`. |
 | `security`          | `boolean` | Specifies whether the remote server should use security on message (default: `true`)                                                                                |
 | `autoShutdownDelay` | `int`     | Duration (in seconds) to wait before automatically shutting down the server; set to 0 to disable this feature.                                                      |
+| `minFreeMemory`     | `int`     | Minimum free system memory (in MB) required to start a local server; set to 0 to disable the check (default: `0`).                                                  |
 
 ###  Command examples
 

@@ -16,6 +16,7 @@ public class Configuration {
     private static final int DEFAULT_REMOTE_PORT = 8080;
     private static final long DEFAULT_COMMUNICATION_VERSION = 2L;
     private static final long DEFAULT_AUTO_SHUTDOWN_DELAY = -1L;
+    private static final long DEFAULT_MIN_FREE_MEMORY = 0L;
 
     private final Path dataDirectory;
     private Toml config;
@@ -95,6 +96,10 @@ public class Configuration {
 
     public long getAutoShutdownDelay(RegisteredServer server) {
         return config.getLong("servers." + server.getServerInfo().getName() + ".autoShutdownDelay", DEFAULT_AUTO_SHUTDOWN_DELAY);
+    }
+
+    public long getMinFreeMemory(RegisteredServer server) {
+        return config.getLong("servers." + server.getServerInfo().getName() + ".minFreeMemory", DEFAULT_MIN_FREE_MEMORY);
     }
 
     public boolean checkForUpdate() {

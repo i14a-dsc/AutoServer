@@ -64,6 +64,10 @@ startRateLimitExceeded = "Too many requests: You can initiate a new request in %
 # Duration (in seconds) to wait before automatically shutting down the server.
 # Set to 0 to disable automatically shutting down the server.
 #autoShutdownDelay = 1800
+# Minimum free system memory (in MB) required to start a local server.
+# If less memory is available, the server will not be started.
+# Set to 0 to disable the memory check. (default: 0)
+#minFreeMemory = 0
 
 
 # Example Configuration for a LOCAL server named "survival".
@@ -81,6 +85,8 @@ startupDelay = 60
 shutdownDelay = 5
 # Automatically shut down the survival server if no players are online for 30 minutes.
 autoShutdownDelay = 1800
+# Do not start the survival server if less than 4096 MB of memory is available.
+minFreeMemory = 4096
 
 
 # Example Configuration for a REMOTE server named "creative".
